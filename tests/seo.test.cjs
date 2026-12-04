@@ -58,3 +58,54 @@ test('retired tool paths permanently redirect to the app root and partner redire
     assert.match(nginx, /return 301 https:\/\/peakloads\.com\//);
     assert.match(redirects, /^\/crimsonlifters https:\/\/crimsonlifters\.com\/ 301$/m);
 });
+
+test('all HTML pages have unique titles, <=155 char descriptions, and zero heading-order skips', () => {
+    const pages = ['index.html', 'privacy.html', 'terms.html', '404.html'].map(name => ({
+        name,
+        content: fs.readFileSync(path.join(root, name), 'utf8')
+    }));
+
+    const titles = new Set();
+    for (const p of pages) {
+        const titleMatch = p.content.match(/<title>([^<]+)<\/title>/i);
+        assert.ok(titleMatch, `${p.name} must have a <title>`);
+        assert.ok(!titles.has(titleMatch[1]), `Duplicate title found: ${titleMatch[1]}`);
+        titles.add(titleMatch[1]);
+
+        const descMatch = p.content.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+        assert.ok(descMatch, `${p.name} must have a meta description`);
+        const decodedDesc = descMatch[1].replaceAll('&amp;', '&');
+        assert.ok(decodedDesc.length <= 155, `${p.name} description too long (${decodedDesc.length} chars)`);
+
+        const headings = Array.from(p.content.matchAll(/<h([1-6])\b/gi), m => Number(m[1]));
+        for (let i = 1; i < headings.length; i++) {
+            assert.ok(
+                headings[i] <= headings[i - 1] + 1,
+                `${p.name} has heading-order skip: h${headings[i - 1]} -> h${headings[i]}`
+            );
+        }
+    }
+});
+
+test('GEO infrastructure (robots.txt, llms.txt, llms-full.txt, JSON-LD @graph, Edge Markdown) is configured', () => {
+    const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+    const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+    const llmsFull = fs.readFileSync(path.join(root, 'llms-full.txt'), 'utf8');
+    const middleware = fs.readFileSync(path.join(root, 'functions', '_middleware.ts'), 'utf8');
+
+    for (const bot of ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+        assert.match(robots, new RegExp(`User-agent: ${bot}`));
+    }
+    assert.match(robots, /Content-Signal:/);
+    assert.match(llms, /https:\/\/peakloads\.com\//);
+    assert.match(llmsFull, /Pricing: 100% Free, Client-Side/);
+    assert.match(middleware, /text\/markdown/);
+
+    const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(jsonLdMatch, 'index.html must contain JSON-LD');
+    const graph = JSON.parse(jsonLdMatch[1])['@graph'];
+    const types = new Set(graph.map(n => n['@type']));
+    for (const expected of ['WebSite', 'Organization', 'Person', 'BreadcrumbList', 'WebApplication']) {
+        assert.ok(types.has(expected), `JSON-LD @graph missing ${expected}`);
+    }
+});

@@ -7,6 +7,11 @@
 - Supported Languages: English (`en`), Turkish (`tr`), Russian (`ru`)
 
 ## 1. 5-Stage Warm-Up Planner (`#section-adv-warmup`)
+- Pricing: 100% Free, Client-Side
+- Supported Units: Kilograms (2.5 kg rounding) and Pounds (5 lb rounding)
+- Best Used When: Planning competition-standard warm-up sets for Squat, Bench Press, Deadlift, or Overhead Press
+- Key Capabilities: 5-stage progression, rep-scheme adaptation (<6 vs >=6 reps), lift-specific technical cues in EN/TR/RU, 1-click Markdown plan copy
+
 Designed for High-Bar Squat, Low-Bar Squat, Bench Press, Conventional Deadlift, Sumo Deadlift, Overhead Press, and general compound lifts.
 
 Given a working set weight and target reps, PeakLoads generates 5 progressive warm-up sets:

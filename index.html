@@ -46,6 +46,29 @@
       ]
     },
     {
+      "@type": "Person",
+      "@id": "https://peakloads.com/#creator",
+      "name": "Halil Acar",
+      "url": "https://peakloads.com/",
+      "sameAs": [
+        "https://github.com/TheCrimsonborn",
+        "https://www.instagram.com/unsettled.power/",
+        "https://crimsonlifters.com/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://peakloads.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PeakLoads Warm-Up Planner",
+          "item": "https://peakloads.com/"
+        }
+      ]
+    },
+    {
       "@type": "WebApplication",
       "@id": "https://peakloads.com/#app",
       "name": "PeakLoads Warm-Up Planner",
@@ -158,42 +181,42 @@
                 <h2 data-i18n="title_guide">How to Use</h2>
                 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_1rm_title">1RM Estimator</h4>
+                    <h3 data-i18n="guide_1rm_title">1RM Estimator</h3>
                     <p data-i18n="guide_1rm_desc">Enter the weight you lifted and the number of reps to estimate your one-rep max (1RM) using your preferred formula.</p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_adv_1rm_title">Advanced 1RM Estimator</h4>
+                    <h3 data-i18n="guide_adv_1rm_title">Advanced 1RM Estimator</h3>
                     <p data-i18n="guide_adv_1rm_desc">Utilizes the RTS (Reactive Training Systems) matrix and asymptotic decay models for load drops. By calibrating for RPE (Rate of Perceived Exertion), the algorithm explicitly accounts for central nervous system (CNS) fatigue and daily readiness during heavy peaking cycles, moving beyond static linear equations.</p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_pct_title">Percentage Chart</h4>
+                    <h3 data-i18n="guide_pct_title">Percentage Chart</h3>
                     <p data-i18n="guide_pct_desc">Input a base weight (like your 1RM) to generate a table of working weights based on percentage ranges and increments.</p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_warmup_title">Warm-Up Planner</h4>
+                    <h3 data-i18n="guide_warmup_title">Warm-Up Planner</h3>
                     <p data-i18n="guide_warmup_desc">Set your top working weight for the day and choose a template to get a structured warm-up set sequence.</p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_adv_warmup_title">Advanced Warm Up</h4>
+                    <h3 data-i18n="guide_adv_warmup_title">Advanced Warm Up</h3>
                     <p data-i18n="guide_adv_warmup_desc">Going beyond simple percentages, this protocol is mathematically structured to integrate joint preparation, muscle activation, skill acclimatization, and high-threshold motor unit potentiation for competition-standard top singles.</p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="guide-block">
-                    <h4 data-i18n="guide_rir_title">RIR Translator</h4>
+                    <h3 data-i18n="guide_rir_title">RIR Translator</h3>
                     <p data-i18n="guide_rir_desc">Details the biomechanical concept of muscular failure vs. Reps in Reserve. The algorithm prevents overreaching and CNS burnout by strictly calibrating target weights based on fatigue decay curves and readiness from the preceding set.</p>
                 </div>
             </section>
@@ -399,6 +422,7 @@
                             </tbody>
                         </table>
                     </div>
+                    <button type="button" id="btn-copy-adv-warmup" class="copy-btn">Copy Plan (Markdown)</button>
                 </div>
             </section>
 
@@ -424,7 +448,7 @@
                 </div>
 
                 <div class="divider"></div>
-                <h4 data-i18n="subtitle_next_set">Next Set Target</h4>
+                <h3 data-i18n="subtitle_next_set">Next Set Target</h3>
 
                 <div class="row">
                     <div class="input-group half">
@@ -480,9 +504,9 @@
                         Beyond the code, PeakLoads is formulated and fine-tuned using real-world, on-the-field heavy training data from an active, competitive powerlifter bridging the gap between elite systems engineering and absolute strength.
                     </p>
                     <div class="developer-links">
-                        <a href="https://github.com/TheCrimsonborn/PeakLoads" class="developer-link" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-                        <a href="https://www.linkedin.com/company/peakloads-com/" class="developer-link" target="_blank" rel="noopener noreferrer">LinkedIn Page</a>
-                        <a href="https://www.instagram.com/unsettled.power/" class="developer-link" target="_blank" rel="noopener noreferrer">Instagram Athlete Profile</a>
+                        <a href="https://github.com/TheCrimsonborn/PeakLoads" class="developer-link" target="_blank" rel="me noopener noreferrer">GitHub Repository</a>
+                        <a href="https://www.linkedin.com/company/peakloads-com/" class="developer-link" target="_blank" rel="me noopener noreferrer">LinkedIn Page</a>
+                        <a href="https://www.instagram.com/unsettled.power/" class="developer-link" target="_blank" rel="me noopener noreferrer">Instagram Athlete Profile</a>
                     </div>
                 </div>
             </section>

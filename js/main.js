@@ -131,8 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const advWeightInput = document.getElementById('adv-weight-input');
     const advRepsInput = document.getElementById('adv-reps-input');
     const btnGenAdvWarmup = document.getElementById('btn-gen-adv-warmup');
+    const btnCopyAdvWarmup = document.getElementById('btn-copy-adv-warmup');
     const resultAdvWarmupCard = document.getElementById('result-adv-warmup');
     const tableBodyAdvWarmup = document.getElementById('table-body-adv-warmup');
+    let lastAdvWarmupData = null;
 
     // RIR Elements
     const weightRirInput = document.getElementById('weight-rir');
@@ -444,10 +446,31 @@ document.addEventListener('DOMContentLoaded', () => {
             const cuesObj = I18n.getAdvCues()[liftType];
             const purposesObj = I18n.getAdvPurposes();
             const data = Calculator.generateAdvancedWarmUp(liftType, weight, reps, cuesObj, purposesObj, currentUnit);
+            lastAdvWarmupData = { lift: advLiftSelect.options[advLiftSelect.selectedIndex]?.text || liftType, weight, reps, unit: currentUnit, data };
             renderAdvWarmupTable(data);
             resultAdvWarmupCard.classList.remove('hidden');
         }
     });
+
+    if (btnCopyAdvWarmup) {
+        btnCopyAdvWarmup.addEventListener('click', () => {
+            if (!lastAdvWarmupData || !navigator.clipboard) return;
+            const { lift, weight, reps, unit, data } = lastAdvWarmupData;
+            const lines = [`**PeakLoads Warm-Up Plan — ${lift} (${weight} ${unit} × ${reps})**`, '', '| Set | Purpose | % | Weight | Reps | Notes |', '|---|---|---|---|---|---|'];
+            for (let i = 0; i < data.length; i++) { // NOSONAR - Zero-allocation index loop
+                const r = data[i];
+                const pct = r.percent === '-' ? '-' : `${r.percent}%`;
+                const wt = r.percent === '-' ? `${r.weight} ${unit}` : `${r.weight} ${unit}`;
+                lines.push(`| ${r.stage} | ${r.purposeStr} | ${pct} | ${wt} | ${r.reps} | ${r.notes} |`);
+            }
+            lines.push('', 'Generated via https://peakloads.com/');
+            navigator.clipboard.writeText(lines.join('\n')).then(() => {
+                const orig = btnCopyAdvWarmup.textContent;
+                btnCopyAdvWarmup.textContent = 'Copied!';
+                setTimeout(() => { btnCopyAdvWarmup.textContent = orig; }, 1800);
+            }).catch(() => {});
+        });
+    }
 
     // RIR Translator
     btnCalcRir.addEventListener('click', () => {
