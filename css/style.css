@@ -653,6 +653,29 @@ h4 {
     margin-bottom: 0;
 }
 
+.tool-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tool-summary-item h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.tool-summary-link {
+    color: var(--primary-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tool-summary-link:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
 .developer-links {
     display: flex;
     flex-wrap: wrap;
