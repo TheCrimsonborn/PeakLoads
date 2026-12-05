@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peakloads-cache-1.0.7b6096b';
+const CACHE_NAME = 'peakloads-cache-1.0.9996ae2';
 const urlsToCache = [
     '/',
     '/css/style.css',
